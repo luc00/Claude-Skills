@@ -24,6 +24,7 @@ import { ClaudeLogo } from './ClaudeLogo';
 import { Claude3DElement } from './Claude3DElement';
 import { ClaudeSkill, ClaudePlatform, ProjectAnalysisResult, SkillRecommendation, ClaudeAccount } from '../types/skills';
 import { PROJECT_PRESETS, CLAUDE_SKILLS_DATABASE } from '../data/skillsData';
+import { analyzeProjectLocally } from '../utils/skillRecommender';
 
 interface ProjectAdvisorProps {
   onAddSkillToStack: (skill: ClaudeSkill) => void;
@@ -91,7 +92,9 @@ export const ProjectAdvisor: React.FC<ProjectAdvisorProps> = ({
       setAnalysisResult(data);
     } catch (err: any) {
       console.error('Errore durante l\'analisi del progetto:', err);
-      setErrorNotice(err.message || 'Si è verificato un errore durante l\'analisi.');
+      const localResult = analyzeProjectLocally(projectInput, selectedPlatform);
+      setAnalysisResult(localResult);
+      setErrorNotice('Analisi locale eseguita automaticamente (servizio API non raggiungibile).');
     } finally {
       setIsLoading(false);
     }

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { Header } from './components/Header';
 import { ProjectAdvisor } from './components/ProjectAdvisor';
 import { SkillCatalog } from './components/SkillCatalog';
@@ -6,6 +6,7 @@ import { SkillModal } from './components/SkillModal';
 import { SkillStackDrawer } from './components/SkillStackDrawer';
 import { ClaudeConnectModal } from './components/ClaudeConnectModal';
 import { ClaudeUserZone } from './components/ClaudeUserZone';
+import { LoadingScreen } from './components/LoadingScreen';
 import { ClaudeSkill, ClaudeAccount } from './types/skills';
 import { CLAUDE_SKILLS_DATABASE } from './data/skillsData';
 import { createDefaultConnectedAccount } from './utils/claudeAccount';
@@ -24,6 +25,11 @@ import {
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<'advisor' | 'catalog' | 'user-zone' | 'stack'>('advisor');
+  const [showLoading, setShowLoading] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return true;
+    const params = new URLSearchParams(window.location.search);
+    return params.get('autostart') !== '1';
+  });
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
   
@@ -111,8 +117,13 @@ export default function App() {
     }
   };
 
+  const handleLoadingComplete = useCallback(() => {
+    setShowLoading(false);
+  }, []);
+
   return (
     <div className="min-h-screen bg-[#1B1917] text-[#F5F2EC] flex flex-col font-sans selection:bg-[#D97757] selection:text-white">
+      {showLoading && <LoadingScreen onComplete={handleLoadingComplete} />}
       
       {/* Top Navigation Bar in Claude Theme */}
       <Header

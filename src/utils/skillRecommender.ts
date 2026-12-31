@@ -4,8 +4,8 @@ import {
   ProjectAnalysisResult, 
   SkillRecommendation,
   PriorityLevel 
-} from '../types/skills';
-import { CLAUDE_SKILLS_DATABASE } from '../data/skillsData';
+} from '../types/skills.js';
+import { CLAUDE_SKILLS_DATABASE } from '../data/skillsData.js';
 
 /**
  * Normalizza il testo rimuovendo punteggiatura e convertendo in minuscolo

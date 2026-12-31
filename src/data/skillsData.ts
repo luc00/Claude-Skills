@@ -1,4 +1,4 @@
-import { ClaudeSkill, ProjectPreset } from '../types/skills';
+import { ClaudeSkill, ProjectPreset } from '../types/skills.js';
 
 export const SKILL_CATEGORIES = [
   { id: 'all', label: 'Tutte le Skill', icon: 'Layers' },
