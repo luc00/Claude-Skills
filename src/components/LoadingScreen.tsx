@@ -10,7 +10,7 @@ interface LoadingScreenProps {
   onComplete: () => void;
 }
 
-const CLAUDE_3D_LOGO_SRC = '/assets/aistudio/claude-3d-logo-free-png_8dd66c32.webp';
+const CLAUDE_3D_LOGO_SRC = `${import.meta.env.BASE_URL}assets/aistudio/claude-3d-logo-free-png_8dd66c32.webp`;
 const SKILLS_FONT_FAMILY =
   "'Barlow Condensed', 'Oswald', 'Arial Narrow', Impact, sans-serif";
 
